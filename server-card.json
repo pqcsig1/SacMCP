@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.pqcsig1/sac-agent",
+  "version": "0.1.0",
+  "title": "SAC Agent",
+  "description": "Protocol intelligence and x402 payment gating for agentic commerce agents.",
+  "websiteUrl": "https://github.com/pqcsig1/SacMCP#readme",
+  "repository": {
+    "url": "https://github.com/pqcsig1/SacMCP",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://your-domain.example/mcp"
+    }
+  ]
+}

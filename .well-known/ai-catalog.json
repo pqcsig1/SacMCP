@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:pqcsig1.github.io:mcp:sac-agent",
+      "type": "application/mcp-server-card+json",
+      "url": "https://your-domain.example/mcp/server-card"
+    }
+  ]
+}

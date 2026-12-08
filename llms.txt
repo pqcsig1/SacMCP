@@ -57,6 +57,9 @@ Runs offline; Tavily, Gemini, and Opik are optional, key-gated integrations.
 - stdio: `uv run python -m src.server`
 - streamable HTTP: `/mcp` on the deployed host
   (`uv run python -m src.server --transport streamable-http --host 0.0.0.0 --port 8000`)
+- before connecting: `GET /mcp/server-card` returns the MCP Server Card
+  (SEP-2127); `/.well-known/ai-catalog.json` is the domain-level catalog that
+  points at it.
 
 ### 2. Discover
 
@@ -160,4 +163,6 @@ instructions: `interactive` (default) stops twice for human confirmation,
 - [Protocol catalog](https://github.com/pqcsig1/SacMCP/blob/main/data/protocols.json): machine-readable catalog.
 - [Security guidance](https://github.com/pqcsig1/SacMCP/blob/main/data/security_guidance.json): controls and per-protocol notes.
 - [Agent card](https://github.com/pqcsig1/SacMCP/blob/main/.well-known/agent-card.json): A2A discovery card.
+- [Server card](https://github.com/pqcsig1/SacMCP/blob/main/server-card.json): MCP Server Card (SEP-2127).
+- [AI catalog](https://github.com/pqcsig1/SacMCP/blob/main/.well-known/ai-catalog.json): domain-level discovery catalog.
 - [Deployment](https://github.com/pqcsig1/SacMCP/tree/main/deploy/flux): Docker and Flux guides.

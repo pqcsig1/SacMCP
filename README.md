@@ -161,12 +161,12 @@ SacMCP/
 dependencies. Tools, resources, and prompts register through routers so each
 capability stays in its own module.
 
-**2. At least one MCP tool**
+**2. Four MCP tools**
 Four, implemented in `src/tools/`: `research_protocols.py`,
 `select_protocol.py`, `get_security_recommendations.py`, and
 `transcribe_youtube.py`.
 
-**3. At least one MCP prompt with a user feedback workflow**
+**3. MCP prompts with a user feedback workflow**
 `protocol_selection_workflow` in `src/prompts/protocol_selection_workflow.py`
 chains research, shortlisting, the decision aid, and guidance into one agentic
 workflow. Its default interactive mode stops twice for explicit user input:
@@ -177,7 +177,7 @@ pre-authorized machine payments.
 ### Custom Features
 
 **1. Third-party API integration (web search)**
-- **Description:** Integrate third-party APIs to extend the server's
+- **Description:** Third-party APIs to extend the server's
   functionality.
 - **Implementation:** `src/app/web_discovery.py` adds live Tavily results to
   `research_protocols(include_web=True)`. Results are normalized, stripped of
@@ -185,14 +185,13 @@ pre-authorized machine payments.
   mention so unflagged results surface as candidates for the catalog.
 
 **2. Multimodal LLM calls (video)**
-- **Description:** Use multimodality by incorporating multimodal LLM calls such
-  as transcribing audio or processing video.
+- **Description:** Multimodal LLM calls such as transcribing audio or processing video.
 - **Implementation:** `src/app/youtube.py` hands the public video URL straight
   to Gemini, which reads the video natively (no download step). The
   `transcribe_youtube` tool returns a timestamped, length-capped transcript.
 
 **3. Workflow and agentic patterns**
-- **Description:** Implement distinct workflow patterns (sequential,
+- **Description:** Distinct workflow patterns (sequential,
   conditional branching) and agentic orchestration.
 - **Implementation:** The workflow prompt runs a sequential pipeline with hard
   confirmation gates, and branches on user input at two points. The client
@@ -200,7 +199,7 @@ pre-authorized machine payments.
   between interactive and autonomous orchestration.
 
 **4. Human-in-the-loop validation**
-- **Description:** Implement an AI Generation → Validation pattern where the
+- **Description:** An AI Generation → Validation pattern where the
   system waits for explicit human review and approval before proceeding.
 - **Implementation:** Two mandatory confirmation stops (shortlist selection,
   final confirmation) in the interactive workflow, mirrored by real terminal
@@ -208,7 +207,7 @@ pre-authorized machine payments.
   confirmation.
 
 **5. Structured outputs with Pydantic**
-- **Description:** Use structured outputs in LLM calls with Pydantic models to
+- **Description:** Structured outputs in LLM calls with Pydantic models to
   ensure consistent, validated responses.
 - **Implementation:** Configuration is a pydantic-settings model
   (`src/config/settings.py`), and the evaluation judge returns a validated
@@ -216,21 +215,20 @@ pre-authorized machine payments.
   (`evals/run_evals.py`).
 
 **6. Observability with Opik**
-- **Description:** Add agent observability to track LLM calls, monitor token
+- **Description:** Agent observability to track LLM calls, monitor token
   usage, and log traces.
 - **Implementation:** `src/utils/opik_utils.py` applies tracing decorators only
   when `OPIK_API_KEY` is set; tools and the judge are traced when enabled, with
   no local side effects otherwise.
 
 **7. Evaluation layer with an LLM judge**
-- **Description:** Collect a dataset of 20-30 samples and build a custom
-  evaluator to measure performance.
+- **Description:** Dataset collections of 20-30 samples with a custom build and evaluator to measure performance.
 - **Implementation:** `evals/dataset.json` holds 28 use cases with expected
   winners; `evals/run_evals.py` scores top-1 accuracy (currently 100%) and
   optionally asks a Gemini judge to rate recommendation quality on a 1-5 scale.
 
 **8. Database backend**
-- **Description:** Integrate a database to persist data, interactions, or agent
+- **Description:** Integrates a database to persist data, interactions, or agent
   state.
 - **Implementation:** Async SQLAlchemy with one engine per event loop
   (`src/db/`), Alembic migrations, SQLite by default, Postgres in
@@ -246,21 +244,21 @@ pre-authorized machine payments.
   the settlement before the tool runs.
 
 **10. MCP client application**
-- **Description:** Implement an MCP client that demonstrates programmatic use
+- **Description:** An MCP client that demonstrates programmatic use
   with custom orchestration.
 - **Implementation:** `client/demo.py` is a plain-Python client (no LLM, no
   framework) that runs the full HITL workflow over the in-memory transport,
   with `--auto` for demos and CI.
 
 **11. Docker and decentralized deployment**
-- **Description:** Containerize the server and deploy it to a decentralized
+- **Description:** Server containerization and deployment to a decentralized
   cloud.
 - **Implementation:** Multi-stage Dockerfile (non-root, digest-pinned bases),
   a hardened compose stack (read-only filesystem, dropped capabilities,
   resource limits), and a Flux deployment variant in `deploy/flux/`.
 
 **12. Code quality and CI**
-- **Description:** Set up code quality tools including pre-commit hooks,
+- **Description:** Code quality tools including pre-commit hooks,
   linting, formatting, and a CI pipeline.
 - **Implementation:** Ruff lint + format, `.pre-commit-config.yaml`, and
   `.github/workflows/ci.yml` running lint, tests with migrations, evals, and a
@@ -401,10 +399,10 @@ For a hosted deployment over streamable HTTP:
 }
 ```
 
-## Agent discovery
+## Discoverability
 
-The HTTP transport serves two standards-based discovery files that teach agents
-what this server is and who backs each protocol:
+The HTTP transport serves four standards-based discovery documents that teach
+agents what this server is, who backs each protocol, and how to connect:
 
 - `/llms.txt` — the primer (per [llmstxt.org](https://llmstxt.org)): who, what,
   where, and how for all eight protocols, the four tools, connection details,
@@ -412,10 +410,25 @@ what this server is and who backs each protocol:
 - `/.well-known/agent-card.json` — an A2A 1.0 agent card (IANA-registered
   well-known URI) declaring the server's identity, provider, and skills. Source
   lives at `.well-known/agent-card.json`; edit the `url` when you deploy.
+- `/mcp/server-card` — an MCP Server Card per
+  [SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) (Final
+  on the Extensions Track; the extension repo still labels it experimental),
+  served as `application/mcp-server-card+json` with CORS, `Cache-Control`, and
+  `ETag` revalidation. This is the location the spec reserves for a server's
+  card, `<streamable-http-url>/server-card`: identity, version, and the
+  streamable-HTTP endpoint. Tools, resources, and prompts are deliberately left
+  to runtime listing, and the spec tells clients to prefer live
+  `server/discover` values where the two disagree. Source lives at
+  `server-card.json`; edit `remotes[].url` when you deploy.
+- `/.well-known/ai-catalog.json` — the AI Catalog behind domain-level discovery:
+  a client pointed at the host fetches the catalog and follows its entry to the
+  server card. Source lives at `.well-known/ai-catalog.json`; edit the entry
+  `url` when you deploy.
 
-One deliberate omission: the server does not serve invented well-known files
-such as `/.well-known/mcp.json`. No active specification defines them, and
-emitting them is a documented anti-pattern.
+Not served: `/.well-known/mcp.json`. No specification defines that path.
+SEP-2127 considered a `.well-known` card location and rejected it in favour of
+`<streamable-http-url>/server-card`; `.well-known` stays reserved for site-wide
+documents such as the AI Catalog and OAuth metadata.
 
 ## Testing
 

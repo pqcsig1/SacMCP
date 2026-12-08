@@ -32,7 +32,6 @@ See maintainer-local.
 - Check `.github/workflows` and `.github/dependabot.yml`
 
 
-
 ### Best Practices - Agentic Engineering 
 
 - **Python venv rule (mandatory)**: ALWAYS create and activate a virtual environment before invoking Python — any `python`/`python3` call, including stdlib one-liners (`python3 -m http.server`), ad-hoc scripts, and pip installs: `python3 -m venv .venv && source .venv/bin/activate`. Never execute Python against the system interpreter or install packages into it.

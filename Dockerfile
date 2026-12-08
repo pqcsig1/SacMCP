@@ -33,7 +33,7 @@ COPY --chown=sac:sac pyproject.toml alembic.ini healthcheck.py ./
 COPY --chown=sac:sac alembic/ ./alembic/
 COPY --chown=sac:sac src/ ./src/
 COPY --chown=sac:sac data/ ./data/
-COPY --chown=sac:sac llms.txt ./
+COPY --chown=sac:sac llms.txt server-card.json ./
 COPY --chown=sac:sac .well-known/ ./.well-known/
 COPY --chown=sac:sac docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh && mkdir -p /app/data && chown sac:sac /app/data
