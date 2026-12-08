@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="640" viewBox="0 0 390 640" role="img" aria-label="SAC Agent: research, decide, harden, monetize">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#152A42" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2775CA"/>
+      <stop offset="1" stop-color="#F5A524"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="390" height="640" fill="#0A1628"/>
+  <rect width="390" height="640" fill="url(#grid)" opacity="0.55"/>
+  <rect width="390" height="4" fill="#F5A524"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <!-- eyebrow -->
+    <rect x="28" y="58" width="10" height="10" fill="#F5A524"/>
+    <text x="48" y="68" font-size="12" letter-spacing="1.2" fill="#F5A524">SECURE AGENTIC COMMERCE · MCP SERVER</text>
+
+    <!-- title -->
+    <text x="28" y="116" font-size="30" font-weight="700" fill="#EAF2FB">Research. Decide.</text>
+    <text x="28" y="156" font-size="30" font-weight="700" fill="#EAF2FB">Harden. Monetize.</text>
+    <text x="28" y="196" font-size="15" fill="#9FB3C8">Agentic commerce protocols, chosen</text>
+    <text x="28" y="218" font-size="15" fill="#9FB3C8">in five seconds, shipped secure.</text>
+
+    <!-- protocol chips -->
+    <g font-size="13">
+      <rect x="28" y="252" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="59" y="272" text-anchor="middle" fill="#EAF2FB">MCP</text>
+      <rect x="98" y="252" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="129" y="272" text-anchor="middle" fill="#EAF2FB">ACP</text>
+      <rect x="168" y="252" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="199" y="272" text-anchor="middle" fill="#EAF2FB">UCP</text>
+      <rect x="238" y="252" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="269" y="272" text-anchor="middle" fill="#EAF2FB">AP2</text>
+
+      <rect x="28" y="292" width="70" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="63" y="312" text-anchor="middle" fill="#EAF2FB">TACP</text>
+      <rect x="106" y="292" width="70" height="30" rx="15" fill="#1A1706" stroke="#F5A524"/>
+      <text x="141" y="312" text-anchor="middle" fill="#F5A524">x402</text>
+      <rect x="184" y="292" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="215" y="312" text-anchor="middle" fill="#EAF2FB">MPP</text>
+      <rect x="254" y="292" width="62" height="30" rx="15" fill="#0F2138" stroke="#23405F"/>
+      <text x="285" y="312" text-anchor="middle" fill="#EAF2FB">A2A</text>
+    </g>
+
+    <!-- signature: the x402 payment rail, stacked for narrow viewports -->
+    <text x="28" y="360" font-size="12" letter-spacing="2" fill="#7FA0BF">X402 PAYMENT RAIL</text>
+
+    <rect x="120" y="384" width="150" height="64" rx="10" fill="#10233A" stroke="#2775CA"/>
+    <text x="195" y="410" text-anchor="middle" font-size="16" fill="#EAF2FB">AGENT</text>
+    <text x="195" y="432" text-anchor="middle" font-size="12" fill="#8FA6BD">wallet</text>
+
+    <line x1="195" y1="448" x2="195" y2="492" stroke="url(#rail)" stroke-width="3"/>
+    <polygon points="188,492 202,492 195,504" fill="#F5A524"/>
+
+    <g transform="translate(195,448)">
+      <circle r="14" fill="#F5A524" opacity="0.18">
+        <animate attributeName="opacity" values="0.08;0.25;0.08" dur="2.6s" repeatCount="indefinite"/>
+        <animateMotion path="M0,0 L0,44" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="7" fill="#F5A524">
+        <animate attributeName="opacity" values="0.25;1;1;0.25" dur="2.6s" repeatCount="indefinite"/>
+        <animateMotion path="M0,0 L0,44" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <text x="362" y="466" text-anchor="end" font-size="12" fill="#F5A524">402 → X-PAYMENT</text>
+    <text x="362" y="484" text-anchor="end" font-size="12" fill="#4ADE80">USDC settled</text>
+
+    <rect x="120" y="492" width="150" height="64" rx="10" fill="#10233A" stroke="#F5A524"/>
+    <text x="195" y="518" text-anchor="middle" font-size="16" fill="#EAF2FB">SAC AGENT</text>
+    <text x="195" y="540" text-anchor="middle" font-size="12" fill="#8FA6BD">verify · serve</text>
+
+    <text x="195" y="588" text-anchor="middle" font-size="12" fill="#7FA0BF">per-call payment · facilitator-verified</text>
+  </g>
+</svg>

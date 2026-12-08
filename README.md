@@ -6,7 +6,10 @@
 ![FastMCP](https://img.shields.io/badge/FastMCP-4.x-8A2BE2.svg)
 ![Code style](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 
-![SAC Agent: research, decide, harden, monetize](assets/hero.svg)
+<picture>
+  <source media="(max-width: 480px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" alt="SAC Agent: research, decide, harden, monetize">
+</picture>
 
 **Agentic commerce infrastructure, secure by design.** SAC Agent is an MCP
 service that gives agents just-in-time protocol intelligence: which agentic
@@ -51,7 +54,10 @@ requests against `data/`, so the catalog improves in public.
 The workflow below animates on GitHub: research, the five-second decision aid,
 the human confirmation, then the hardening guidance.
 
-![Animated demo: research, decision aid, confirmation, security guidance](assets/demo.svg)
+<picture>
+  <source media="(max-width: 480px)" srcset="assets/demo-mobile.svg">
+  <img src="assets/demo.svg" alt="Animated demo: research, decision aid, confirmation, security guidance">
+</picture>
 
 Run it yourself against a live server:
 
@@ -67,7 +73,10 @@ x402, and stays inside the operator's pre-approved budget.
 
 ## Architecture & System Design
 
-![Architecture: one request path through governance and payment middleware into tools, with three data planes](assets/architecture.svg)
+<picture>
+  <source media="(max-width: 480px)" srcset="assets/architecture-mobile.svg">
+  <img src="assets/architecture.svg" alt="Architecture: one request path through governance and payment middleware into tools, with three data planes">
+</picture>
 
 The server is a FastMCP application with a small, explicit layering.
 
@@ -133,7 +142,7 @@ SacMCP/
 ├── evals/                         # 25-sample dataset + evaluation harness
 ├── client/demo.py                 # plain-Python interactive MCP client
 ├── data/                          # protocol catalog, security guidance, raw corpus
-├── assets/                        # hero, animated demo, architecture diagrams
+├── assets/                        # hero, demo, architecture diagrams (desktop + mobile)
 ├── deploy/flux/                   # Flux deployment compose + guide
 ├── .github/                       # CI workflow, Dependabot, CODEOWNERS
 ├── Dockerfile / docker-compose.yml

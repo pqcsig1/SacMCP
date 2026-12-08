@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="928" viewBox="0 0 390 928" role="img" aria-label="SAC Agent architecture: request path and data planes">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7FA0BF"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F5A524"/>
+    </marker>
+  </defs>
+
+  <rect width="390" height="928" fill="#0A1628"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="28" y="56" font-size="12" letter-spacing="2.5" fill="#F5A524">ARCHITECTURE</text>
+    <text x="28" y="88" font-size="17" fill="#EAF2FB">One request path,</text>
+    <text x="28" y="112" font-size="17" fill="#EAF2FB">three data planes</text>
+
+    <!-- client -->
+    <rect x="85" y="148" width="220" height="76" rx="10" fill="#10233A" stroke="#23405F"/>
+    <text x="195" y="180" text-anchor="middle" font-size="15" fill="#EAF2FB">MCP CLIENT</text>
+    <text x="195" y="202" text-anchor="middle" font-size="12" fill="#8FA6BD">Cursor · Claude · demo.py</text>
+    <line x1="195" y1="224" x2="195" y2="252" stroke="#7FA0BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="207" y="244" font-size="12" fill="#8FA6BD">stdio / HTTP</text>
+
+    <!-- server container -->
+    <rect x="28" y="268" width="334" height="268" rx="12" fill="#0D1D31" stroke="#2775CA"/>
+    <text x="44" y="296" font-size="12" letter-spacing="1.5" fill="#7FA0BF">SAC AGENT · FASTMCP</text>
+
+    <rect x="44" y="312" width="302" height="64" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="56" y="338" font-size="14" fill="#EAF2FB">governance middleware</text>
+    <text x="56" y="358" font-size="12" fill="#8FA6BD">audit trail · fail-closed rate limit</text>
+
+    <rect x="44" y="388" width="302" height="64" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="56" y="414" font-size="14" fill="#EAF2FB">x402 payment gate</text>
+    <text x="56" y="434" font-size="12" fill="#8FA6BD">payment_required · verify · settle</text>
+
+    <rect x="44" y="464" width="302" height="64" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="56" y="490" font-size="14" fill="#EAF2FB">tools</text>
+    <text x="56" y="510" font-size="12" fill="#8FA6BD">research·select·guidance·transcribe</text>
+
+    <!-- data planes -->
+    <line x1="195" y1="536" x2="195" y2="572" stroke="#7FA0BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="207" y="556" font-size="12" fill="#8FA6BD">reads · writes</text>
+
+    <rect x="28" y="592" width="334" height="64" rx="8" fill="#0F2138" stroke="#23405F"/>
+    <text x="44" y="618" font-size="13" fill="#EAF2FB">protocol catalog + guidance</text>
+    <text x="44" y="638" font-size="12" fill="#8FA6BD">data/*.json · versioned with the repo</text>
+
+    <rect x="28" y="668" width="334" height="64" rx="8" fill="#0F2138" stroke="#23405F"/>
+    <text x="44" y="694" font-size="13" fill="#EAF2FB">audit database</text>
+    <text x="44" y="714" font-size="12" fill="#8FA6BD">SQLite or Postgres · Alembic migrations</text>
+
+    <rect x="28" y="744" width="334" height="64" rx="8" fill="#0F2138" stroke="#23405F" stroke-dasharray="6 5"/>
+    <text x="44" y="770" font-size="13" fill="#EAF2FB">integrations · optional</text>
+    <text x="44" y="790" font-size="12" fill="#8FA6BD">Tavily · Gemini · Opik</text>
+
+    <!-- deployment -->
+    <line x1="195" y1="808" x2="195" y2="832" stroke="#F5A524" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <rect x="28" y="840" width="334" height="64" rx="8" fill="#1A1706" stroke="#F5A524"/>
+    <text x="195" y="866" text-anchor="middle" font-size="13">
+      <tspan fill="#F5A524">DEPLOYMENT</tspan>
+      <tspan fill="#EAF2FB" dx="8">· Docker · docker-compose</tspan>
+    </text>
+    <text x="195" y="886" text-anchor="middle" font-size="13" fill="#EAF2FB">Flux decentralized cloud</text>
+  </g>
+</svg>
