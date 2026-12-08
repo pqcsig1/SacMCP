@@ -23,3 +23,8 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "docker"
+    ignore:
+      # The dependency tree (fastuuid via litellm) has no cp315 wheels yet;
+      # stay on the 3.14 line until it does.
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]

@@ -12,7 +12,10 @@ COPY --from=ghcr.io/astral-sh/uv@sha256:9a080616fc96583cc7014041433121eec66b0e00
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
-COPY pyproject.toml uv.lock ./
+# Pin the interpreter for the build regardless of the base image's system python:
+# uv builds against CPython 3.14.0 per .python-version (the dependency tree does
+# not yet ship cp315 wheels).
+COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 # ============================================
