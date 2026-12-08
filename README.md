@@ -412,9 +412,6 @@ what this server is and who backs each protocol:
   well-known URI) declaring the server's identity, provider, and skills. Source
   lives at `.well-known/agent-card.json`; edit the `url` when you deploy.
 
-One deliberate omission: the server does not serve invented well-known files
-such as `/.well-known/mcp.json`. No active specification defines them, and
-emitting them is a documented anti-pattern.
 
 ## Testing
 
