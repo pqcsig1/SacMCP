@@ -29,3 +29,7 @@ data/*.sqlite3
 
 # Generated evaluation reports
 evals/last_run.json
+
+# Miscellaneous
+.agents
+.agents.*
