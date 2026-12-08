@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="SAC Agent architecture: request path and data planes">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7FA0BF"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F5A524"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" fill="#0A1628"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="60" y="60" font-size="13" letter-spacing="3" fill="#F5A524">ARCHITECTURE</text>
+    <text x="60" y="88" font-size="17" fill="#EAF2FB">One request path, three data planes</text>
+
+    <!-- client -->
+    <rect x="60" y="200" width="170" height="96" rx="10" fill="#10233A" stroke="#23405F"/>
+    <text x="145" y="238" text-anchor="middle" font-size="14" fill="#EAF2FB">MCP CLIENT</text>
+    <text x="145" y="258" text-anchor="middle" font-size="11" fill="#8FA6BD">Cursor · Claude · demo.py</text>
+    <line x1="230" y1="248" x2="292" y2="248" stroke="#7FA0BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="261" y="238" text-anchor="middle" font-size="11" fill="#8FA6BD">stdio / HTTP</text>
+
+    <!-- server container -->
+    <rect x="300" y="150" width="430" height="290" rx="12" fill="#0D1D31" stroke="#2775CA"/>
+    <text x="316" y="178" font-size="12" letter-spacing="2" fill="#7FA0BF">SAC AGENT · FASTMCP</text>
+
+    <rect x="326" y="196" width="378" height="64" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="342" y="222" font-size="14" fill="#EAF2FB">governance middleware</text>
+    <text x="342" y="242" font-size="11" fill="#8FA6BD">audit trail · fail-closed per-agent rate limit</text>
+
+    <rect x="326" y="272" width="378" height="64" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="342" y="298" font-size="14" fill="#EAF2FB">x402 payment gate</text>
+    <text x="342" y="318" font-size="11" fill="#8FA6BD">payment_required · facilitator verify · settle</text>
+
+    <rect x="326" y="348" width="378" height="72" rx="8" fill="#10233A" stroke="#23405F"/>
+    <text x="342" y="374" font-size="14" fill="#EAF2FB">tools</text>
+    <text x="342" y="394" font-size="11" fill="#8FA6BD">research · select · guidance · transcribe</text>
+
+    <!-- data planes -->
+    <rect x="800" y="150" width="340" height="64" rx="8" fill="#0F2138" stroke="#23405F"/>
+    <text x="816" y="176" font-size="13" fill="#EAF2FB">protocol catalog + guidance</text>
+    <text x="816" y="196" font-size="11" fill="#8FA6BD">data/*.json · versioned with the repo</text>
+
+    <rect x="800" y="236" width="340" height="64" rx="8" fill="#0F2138" stroke="#23405F"/>
+    <text x="816" y="262" font-size="13" fill="#EAF2FB">audit database</text>
+    <text x="816" y="282" font-size="11" fill="#8FA6BD">SQLite or Postgres · Alembic migrations</text>
+
+    <rect x="800" y="322" width="340" height="64" rx="8" fill="#0F2138" stroke="#23405F" stroke-dasharray="6 5"/>
+    <text x="816" y="348" font-size="13" fill="#EAF2FB">integrations (key-gated)</text>
+    <text x="816" y="368" font-size="11" fill="#8FA6BD">Tavily · Gemini · Opik</text>
+
+    <line x1="730" y1="182" x2="792" y2="182" stroke="#7FA0BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="761" y="174" text-anchor="middle" font-size="10" fill="#8FA6BD">reads</text>
+    <line x1="730" y1="268" x2="792" y2="268" stroke="#7FA0BF" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="761" y="260" text-anchor="middle" font-size="10" fill="#8FA6BD">writes</text>
+    <line x1="730" y1="354" x2="792" y2="354" stroke="#7FA0BF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="761" y="346" text-anchor="middle" font-size="10" fill="#8FA6BD">optional</text>
+
+    <!-- deployment -->
+    <line x1="515" y1="440" x2="515" y2="462" stroke="#F5A524" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <rect x="300" y="470" width="840" height="50" rx="8" fill="#1A1706" stroke="#F5A524"/>
+    <text x="720" y="500" text-anchor="middle" font-size="13">
+      <tspan fill="#F5A524">DEPLOYMENT</tspan>
+      <tspan fill="#EAF2FB" dx="12">Docker · docker-compose · Flux decentralized cloud</tspan>
+    </text>
+  </g>
+</svg>

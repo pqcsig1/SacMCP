@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="Animated demo of the SAC Agent selection workflow">
+  <rect width="1200" height="620" fill="#0A1628"/>
+  <rect x="20" y="20" width="1160" height="580" rx="14" fill="#0E1C30" stroke="#1D3450"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <!-- window chrome -->
+    <circle cx="52" cy="52" r="7" fill="#FF5F57"/>
+    <circle cx="74" cy="52" r="7" fill="#FEBC2E"/>
+    <circle cx="96" cy="52" r="7" fill="#28C840"/>
+    <text x="600" y="57" text-anchor="middle" font-size="13" fill="#8FA6BD">sac-agent · client.demo</text>
+    <line x1="20" y1="76" x2="1180" y2="76" stroke="#1D3450"/>
+
+    <!-- scene 1: research (static-render state; cycles 0s-4s when animated) -->
+    <g opacity="1">
+      <animate attributeName="opacity" dur="12s" begin="0s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.29;0.33;0.96;1"/>
+      <text x="56" y="132" font-size="15">
+        <tspan fill="#4ADE80">$</tspan>
+        <tspan fill="#EAF2FB" dx="6">uv run python -m client.demo --use-case "monetize an MCP endpoint"</tspan>
+      </text>
+      <text x="56" y="176" font-size="15" fill="#F5A524">research · catalog matches</text>
+      <text x="56" y="212" font-size="14" fill="#EAF2FB"><tspan fill="#F5A524">x402</tspan><tspan fill="#8FA6BD" dx="16">score 6</tspan><tspan dx="24">HTTP-native 402 payments · USDC on Base</tspan></text>
+      <text x="56" y="240" font-size="14" fill="#8FA6BD"><tspan fill="#EAF2FB">MCP</tspan><tspan dx="29">score 3</tspan><tspan dx="24">tool integration for agents</tspan></text>
+      <text x="56" y="268" font-size="14" fill="#8FA6BD"><tspan fill="#EAF2FB">AP2</tspan><tspan dx="29">score 3</tspan><tspan dx="24">signed mandates · verifiable credentials</tspan></text>
+    </g>
+
+    <!-- scene 2: decision + confirmation (visible 4s-8s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" dur="12s" begin="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.04;0.29;0.33;1"/>
+      <text x="56" y="132" font-size="15" fill="#F5A524">five-second decision aid</text>
+      <text x="56" y="178" font-size="20" fill="#EAF2FB">Top pick: <tspan fill="#F5A524">x402</tspan> <tspan fill="#8FA6BD" font-size="14">(score 6)</tspan></text>
+      <text x="56" y="212" font-size="14" fill="#9FB3C8">why: kind match payment · overlap endpoint, mcp, usdc</text>
+      <text x="56" y="240" font-size="14" fill="#9FB3C8">runners-up: AP2, TACP</text>
+      <text x="56" y="292" font-size="15" fill="#EAF2FB">Confirm <tspan fill="#F5A524">'x402'</tspan> before fetching guidance? [y/N] <tspan fill="#4ADE80">y</tspan></text>
+      <rect x="399" y="279" width="9" height="17" fill="#4ADE80">
+        <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- scene 3: guidance (visible 8s-12s) -->
+    <g opacity="0">
+      <animate attributeName="opacity" dur="12s" begin="8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.04;0.29;0.33;1"/>
+      <text x="56" y="132" font-size="15" fill="#F5A524">secure-by-design guidance</text>
+      <text x="56" y="164" font-size="13" letter-spacing="2" fill="#8FA6BD">PRIORITY CONTROLS</text>
+      <text x="56" y="200" font-size="14" fill="#EAF2FB"><tspan fill="#4ADE80">✓ scoped-money-tokens</tspan><tspan fill="#9FB3C8" dx="24">verify payment before serving</tspan></text>
+      <text x="56" y="228" font-size="14" fill="#EAF2FB"><tspan fill="#4ADE80">✓ rate-limit-and-cap</tspan><tspan fill="#9FB3C8" dx="46">fail closed per agent</tspan></text>
+      <text x="56" y="256" font-size="14" fill="#EAF2FB"><tspan fill="#4ADE80">✓ audit-logging</tspan><tspan fill="#9FB3C8" dx="88">every call on record</tspan></text>
+      <text x="56" y="284" font-size="14" fill="#EAF2FB"><tspan fill="#4ADE80">✓ confirm-high-stakes</tspan><tspan fill="#9FB3C8" dx="24">gate irreversible actions</tspan></text>
+      <text x="56" y="336" font-size="14" fill="#4ADE80">audit row written · decision logged</text>
+    </g>
+
+    <!-- progress dots -->
+    <circle cx="1096" cy="560" r="5" fill="#23405F">
+      <animate attributeName="fill" dur="12s" begin="0s" repeatCount="indefinite" values="#F5A524;#F5A524;#23405F;#23405F" keyTimes="0;0.3;0.36;1"/>
+    </circle>
+    <circle cx="1118" cy="560" r="5" fill="#23405F">
+      <animate attributeName="fill" dur="12s" begin="0s" repeatCount="indefinite" values="#23405F;#23405F;#F5A524;#F5A524;#23405F;#23405F" keyTimes="0;0.3;0.36;0.62;0.7;1"/>
+    </circle>
+    <circle cx="1140" cy="560" r="5" fill="#23405F">
+      <animate attributeName="fill" dur="12s" begin="0s" repeatCount="indefinite" values="#23405F;#23405F;#F5A524;#F5A524;#23405F" keyTimes="0;0.62;0.7;0.96;1"/>
+    </circle>
+  </g>
+</svg>

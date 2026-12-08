@@ -1,0 +1,57 @@
+{
+  "name": "SAC Agent",
+  "description": "Secure-by-design MCP server for agentic commerce. Interface: MCP over streamable HTTP at this agent's url (call tools with JSON arguments). Teaches the protocol landscape (ACP, UCP, AP2, TACP, x402, MPP, MCP, A2A), ranks the right protocol in five seconds, returns hardening guidance, and gates paid calls with x402 USDC payments. Each skill id below is the exact MCP tool name.",
+  "url": "https://your-domain.example/mcp",
+  "version": "0.2.0",
+  "provider": {
+    "organization": "pqcsig1",
+    "url": "https://github.com/pqcsig1/SacMCP"
+  },
+  "documentationUrl": "https://github.com/pqcsig1/SacMCP#readme",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "research_protocols",
+      "name": "Protocol research",
+      "description": "Research agentic commerce protocols by use case, capability, or name. Optional live web discovery flags results that mention no known protocol as catalog candidates.",
+      "tags": ["protocols", "research", "discovery", "agentic-commerce"],
+      "examples": [
+        "research_protocols(query='new checkout protocols', include_web=true)",
+        "research_protocols(query='inference and gateway payments')"
+      ]
+    },
+    {
+      "id": "select_protocol",
+      "name": "Five-second protocol selection",
+      "description": "Rank protocols for a use case and explain every score; the decision aid behind the human-in-the-loop selection workflow.",
+      "tags": ["selection", "decision-aid", "protocols"],
+      "examples": [
+        "select_protocol(use_case='agent checkout with delegated payments', requirements='signed requests, Stripe ecosystem')"
+      ]
+    },
+    {
+      "id": "get_security_recommendations",
+      "name": "Secure-by-design guidance",
+      "description": "Priority controls, baseline controls, and protocol-specific hardening notes for a chosen protocol. Paid per call when x402 monetization is enabled; unpaid calls return payment_required with the x402 requirements.",
+      "tags": ["security", "hardening", "compliance"],
+      "examples": [
+        "get_security_recommendations(protocol_id='acp')"
+      ]
+    },
+    {
+      "id": "transcribe_youtube",
+      "name": "YouTube transcription",
+      "description": "Timestamped transcripts of protocol talks and explainer videos via Gemini native video understanding.",
+      "tags": ["video", "transcription", "research"],
+      "examples": [
+        "transcribe_youtube(url='https://youtu.be/...', timestamp=30, max_chars=12000)"
+      ]
+    }
+  ]
+}

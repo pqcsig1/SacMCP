@@ -1,0 +1,8 @@
+# Local hooks: ruff lint + format, pinned to the ruff release used by the project.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format

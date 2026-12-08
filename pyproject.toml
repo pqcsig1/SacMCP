@@ -1,0 +1,43 @@
+[project]
+name = "sacmcp"
+version = "0.1.0"
+description = "SAC Agent: secure by design MCP server for agentic commerce protocol research, selection, and recommendations"
+readme = "README.md"
+authors = [
+    { name = "NKA", email = "aidev@neuzida.io" }
+]
+requires-python = ">=3.14.0"
+dependencies = [
+    "fastmcp>=2.4.0",
+    "pydantic-settings>=2.10.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "aiosqlite>=0.21.0",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "greenlet>=3.1.0",
+    "opik>=1.8.42",
+    "google-genai>=1.20.0",
+    "tavily-python>=0.7.12",
+    "httpx>=0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "ruff>=0.12.0",
+    "pre-commit>=4.0.0",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+# The alembic/ migration directory at the project root shadows the real package.
+known-third-party = ["alembic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

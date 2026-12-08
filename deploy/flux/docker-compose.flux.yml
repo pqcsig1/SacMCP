@@ -1,0 +1,18 @@
+# Flux deployment variant of the SAC Agent: runs the published image with an
+# external database. Container storage on Flux is ephemeral, so do not rely on
+# the default SQLite file here; point DATABASE_URL at a durable Postgres.
+# Register this compose content through Flux's "Register New App" flow:
+# https://docs.runonflux.com/fluxcloud/register-new-app/deploy-with-docker/
+services:
+  sacmcp:
+    image: ghcr.io/pqcsig1/sacmcp:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      RATE_LIMIT_REQUESTS_PER_MINUTE: ${RATE_LIMIT_REQUESTS_PER_MINUTE:-60}
+      TAVILY_API_KEY: ${TAVILY_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      X402_ENABLED: ${X402_ENABLED:-false}
+      X402_PAY_TO: ${X402_PAY_TO}
+      X402_FACILITATOR_URL: ${X402_FACILITATOR_URL}

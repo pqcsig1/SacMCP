@@ -1,0 +1,174 @@
+{
+  "name": "sac-protocol-selection-v1",
+  "description": "Use cases for the five-second protocol selection tool. expected_protocol is the product-correct top pick.",
+  "samples": [
+    {
+      "id": "checkout-delegated-stripe",
+      "use_case": "agent checkout with delegated payments",
+      "requirements": "signed requests, Stripe ecosystem",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "monetize-mcp-usdc",
+      "use_case": "monetize my MCP server with USDC micropayments",
+      "requirements": "on-chain settlement",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "trust-overlay-checkout",
+      "use_case": "add agent trust signals to my existing checkout",
+      "requirements": "",
+      "expected_protocol": "tacp"
+    },
+    {
+      "id": "refunds-disputes-vendor-neutral",
+      "use_case": "refunds and disputes across vendors",
+      "requirements": "signed requests, vendor-neutral",
+      "expected_protocol": "ucp"
+    },
+    {
+      "id": "mandates-credentials",
+      "use_case": "mandate-based payments with verifiable credentials",
+      "requirements": "Google ecosystem",
+      "expected_protocol": "ap2"
+    },
+    {
+      "id": "expose-tools",
+      "use_case": "expose tools and resources to AI agents",
+      "requirements": "",
+      "expected_protocol": "mcp"
+    },
+    {
+      "id": "per-request-usdc",
+      "use_case": "charge per API request in USDC",
+      "requirements": "on-chain settlement",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "openai-fulfillment",
+      "use_case": "checkout with discounts and fulfillment",
+      "requirements": "OpenAI ecosystem",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "risk-scoring",
+      "use_case": "risk scoring for agent orders without touching payments",
+      "requirements": "",
+      "expected_protocol": "tacp"
+    },
+    {
+      "id": "cart-sync-signatures",
+      "use_case": "cart and catalog sync across vendors",
+      "requirements": "RFC 9421 signatures",
+      "expected_protocol": "ucp"
+    },
+    {
+      "id": "stablecoin-api-calls",
+      "use_case": "pay for API calls with stablecoins",
+      "requirements": "",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "delegate-payment-authority",
+      "use_case": "delegate payment authority for a shopping agent",
+      "requirements": "",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "trust-overlay-commerce",
+      "use_case": "trust overlay for agent commerce",
+      "requirements": "",
+      "expected_protocol": "tacp"
+    },
+    {
+      "id": "agent-card-mandates",
+      "use_case": "agent card discovery for payment mandates",
+      "requirements": "",
+      "expected_protocol": "ap2"
+    },
+    {
+      "id": "http-402-api",
+      "use_case": "HTTP 402 payments for my API",
+      "requirements": "",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "signed-mandates",
+      "use_case": "signed mandates for high-value transfers",
+      "requirements": "",
+      "expected_protocol": "ap2"
+    },
+    {
+      "id": "multi-rail-refunds",
+      "use_case": "multi-rail commerce with refunds",
+      "requirements": "standardized discovery",
+      "expected_protocol": "ucp"
+    },
+    {
+      "id": "autonomous-payouts",
+      "use_case": "verifiable credentials for autonomous payouts",
+      "requirements": "",
+      "expected_protocol": "ap2"
+    },
+    {
+      "id": "tool-poisoning",
+      "use_case": "tool poisoning defenses for my MCP server",
+      "requirements": "",
+      "expected_protocol": "mcp"
+    },
+    {
+      "id": "travel-booking",
+      "use_case": "delegated checkout for a travel booking agent",
+      "requirements": "",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "in-app-purchases",
+      "use_case": "in-app purchases with cart and discounts",
+      "requirements": "OpenAI ecosystem",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "search-micropayments",
+      "use_case": "micropayments for search APIs",
+      "requirements": "",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "discounts-fulfillment",
+      "use_case": "discounts and fulfillment for a checkout flow",
+      "requirements": "",
+      "expected_protocol": "acp"
+    },
+    {
+      "id": "m2m-payments",
+      "use_case": "machine-to-machine payments",
+      "requirements": "on-chain settlement",
+      "expected_protocol": "x402"
+    },
+    {
+      "id": "marketplace-trust",
+      "use_case": "agent identity and trust signals for marketplace sellers",
+      "requirements": "",
+      "expected_protocol": "tacp"
+    },
+    {
+      "id": "session-payments",
+      "use_case": "session-based payments for high-volume agents",
+      "requirements": "pre-authorized limits",
+      "expected_protocol": "mpp"
+    },
+    {
+      "id": "agnostic-rail",
+      "use_case": "payment-method agnostic rail under my checkout",
+      "requirements": "",
+      "expected_protocol": "mpp"
+    },
+    {
+      "id": "agent-to-agent-delegation",
+      "use_case": "agent-to-agent task delegation across frameworks",
+      "requirements": "",
+      "expected_protocol": "a2a"
+    }
+  ]
+}

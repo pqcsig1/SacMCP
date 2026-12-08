@@ -1,0 +1,121 @@
+{
+  "version": "0.2.0",
+  "updated": "2026-12-08",
+  "baseline_controls": [
+    {
+      "id": "authenticate-agent-identity",
+      "title": "Authenticate the agent, not just the shopper",
+      "guidance": "Every request must carry a verifiable identity for the calling agent. Issue per-integration credentials (OAuth client credentials or signed API keys), never a shared secret. Bind each token to a single agent integration so it can be revoked independently, keep tokens short-lived with rotation, and record which agent identity made every call."
+    },
+    {
+      "id": "least-privilege-tools",
+      "title": "Give each tool least privilege",
+      "guidance": "A tool should do exactly one thing and reach exactly the data it needs. Scope read tools to read and write tools to write; never expose admin or bulk-export capabilities to agents. The service account holds the minimum database and API permissions the exposed tools require, not the permissions of a store owner."
+    },
+    {
+      "id": "untrusted-input-validation",
+      "title": "Treat every agent argument as untrusted input",
+      "guidance": "Agents can be prompt-injected by web pages, reviews, or their own context, so an argument that reads like a product ID may be an attack. Enforce types and ranges at the boundary, allow-list enum values, and never let free text reach a SQL query, a shell, or a downstream API without parameterization."
+    },
+    {
+      "id": "scoped-money-tokens",
+      "title": "Authorize money movement with scoped tokens",
+      "guidance": "A checkout or payment tool should never hold a reusable payment credential. Use a scoped payment token that authorizes one transaction, up to a set amount, with a short expiry. If the token leaks, the blast radius is a single capped purchase rather than a card on file. Stay the merchant of record so the customer relationship, refund path, and liability remain with the business."
+    },
+    {
+      "id": "rate-limit-and-cap",
+      "title": "Rate-limit and cap by agent",
+      "guidance": "Set request-rate limits per credential and business caps on top: maximum order value, maximum quantity per line, a ceiling on searches per minute. Agents retry and parallelize far more aggressively than humans click, so limits sized for people will not hold. Fail closed: when a cap is hit, refuse the call rather than degrade silently."
+    },
+    {
+      "id": "audit-logging",
+      "title": "Log every call for audit and attribution",
+      "guidance": "Write a structured log line for every tool call: agent identity, tool, arguments, decision, and result. This is the incident-response trail and the only reliable way to attribute orders to agent surfaces, since most agent-driven traffic is invisible in standard analytics."
+    },
+    {
+      "id": "confirm-high-stakes",
+      "title": "Confirm high-stakes actions",
+      "guidance": "Irreversible or high-value actions require an explicit confirmation step. Purchases, cancellations, and refunds are where a wrong agent decision costs real money. Return a confirmation object the agent must echo back, or gate the action behind a shopper approval, so a single mis-reasoned step cannot place an order."
+    },
+    {
+      "id": "revocation-readiness",
+      "title": "Keep a tested revocation path",
+      "guidance": "Per-integration credentials are only useful if revocation works under pressure. Maintain a tested path to revoke a compromised agent credential: one integration at a time, without breaking the rest, and verify the revoked identity is refused on the next call."
+    }
+  ],
+  "protocols": {
+    "mcp": {
+      "focus": ["authenticate-agent-identity", "least-privilege-tools", "untrusted-input-validation", "rate-limit-and-cap", "audit-logging"],
+      "notes": [
+        "Validate tool descriptions and schemas at registration and on updates; poisoned descriptions can hijack tool selection even when the tool code is benign.",
+        "Keep tools read-only by default; if writing is required, restrict writes to a sandboxed directory or scoped records.",
+        "Run the server in a container with resource limits; never run it as root or expose it publicly without authentication and rate limiting.",
+        "Use OAuth 2.1 with short-lived tokens for remote HTTP transports; do not rely on network position for trust."
+      ]
+    },
+    "acp": {
+      "focus": ["scoped-money-tokens", "confirm-high-stakes", "authenticate-agent-identity", "untrusted-input-validation"],
+      "notes": [
+        "Scope delegated payment tokens to a single cart, a maximum amount, and a short expiry; never reuse a delegation across purchases.",
+        "Verify request signatures whenever the counterparty enables them; treat unsigned checkout requests as unauthenticated intent.",
+        "Require an explicit confirmation before checkout and before any irreversible fulfillment action.",
+        "Apply per-agent order value and quantity caps, and log the delegation identity on every checkout for attribution."
+      ]
+    },
+    "ucp": {
+      "focus": ["untrusted-input-validation", "authenticate-agent-identity", "audit-logging", "scoped-money-tokens"],
+      "notes": [
+        "Verify RFC 9421 signatures on incoming requests and reject unsigned or replayed requests; enforce a nonce or timestamp window.",
+        "Validate the /.well-known/ucp business profile against expected fields before trusting endpoint or key material from it.",
+        "With external payment rails, never store rail credentials server-side; hand off to the rail and verify the result asynchronously.",
+        "Sign responses where the counterparty requires it and log the verified key id with each request."
+      ]
+    },
+    "ap2": {
+      "focus": ["scoped-money-tokens", "confirm-high-stakes", "untrusted-input-validation", "authenticate-agent-identity"],
+      "notes": [
+        "Verify JWS mandate signatures and validate the verifiable credentials behind them before executing any payment intent.",
+        "Enforce amount, merchant, and expiry caps encoded in the mandate itself; a valid signature on an oversized mandate is still a loss.",
+        "Confirm execution of each mandate with the user or the authorizing system before settlement.",
+        "Pin and rotate verification keys; a mandate is only as trustworthy as the key that signed it."
+      ]
+    },
+    "tacp": {
+      "focus": ["untrusted-input-validation", "authenticate-agent-identity", "audit-logging"],
+      "notes": [
+        "Verify JWS signatures on trust signals and decrypt JWE payloads only with rotated keys; publish keys through the JWKS endpoint.",
+        "Treat trust signals as inputs to a decision, never as an authorization; a high trust score must not bypass payment confirmation.",
+        "Log the signal provenance and key id used for each decision so disputed orders can be reconstructed.",
+        "Rotate JWKS keys on a schedule and reject signals signed by retired keys after a short grace window."
+      ]
+    },
+    "x402": {
+      "focus": ["scoped-money-tokens", "rate-limit-and-cap", "audit-logging", "confirm-high-stakes"],
+      "notes": [
+        "Verify the payment with the facilitator before delivering the resource; never trust a client-claimed payment.",
+        "Make settlement idempotent with replay protection so a captured payload cannot be redeemed twice.",
+        "Validate amount, token, and chain in the payment payload against the advertised price; reject partial or wrong-rail payments.",
+        "Monitor the receiving wallet and facilitator logs; on-chain settlement is the audit trail, so reconcile it with request logs.",
+        "For high-volume sub-cent flows, prefer session-based channels over discrete per-request settlements to control latency and fees."
+      ]
+    },
+    "mpp": {
+      "focus": ["scoped-money-tokens", "rate-limit-and-cap", "audit-logging", "revocation-readiness"],
+      "notes": [
+        "Pre-authorized session limits are the primary control: cap spend per session with a hard expiry, and refuse to extend a session without a fresh authorization.",
+        "Verify settlement per payment method before delivery; confirm the PSP capture for card methods and the on-chain transaction for crypto methods, and never trust a client-claimed payment.",
+        "Reconcile session spend against PSP and on-chain records; the rail's audit trail lives with the payment method, not in the client.",
+        "Rotate PSP credentials and verify webhook signatures; a forged webhook is a payment claim without a payment."
+      ]
+    },
+    "a2a": {
+      "focus": ["authenticate-agent-identity", "least-privilege-tools", "untrusted-input-validation", "audit-logging"],
+      "notes": [
+        "Authenticate agent cards and pin the keys of agents you delegate to; an agent card is a claim until its signature checks out.",
+        "Treat every message from another agent as untrusted input; agent-to-agent channels are an indirect prompt-injection vector.",
+        "Scope delegated tasks to least privilege and log every cross-agent task for attribution.",
+        "Validate declared capabilities before delegation; an agent card advertising a skill is not proof the skill is safe to call."
+      ]
+    }
+  }
+}

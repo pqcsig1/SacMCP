@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sacmcp-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sac}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sac_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sacmcp}
+      POSTGRES_INITDB_ARGS: "-E UTF8 --lc-collate=C --lc-ctype=C"
+    command: ["postgres", "-c", "log_min_messages=WARNING"]
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sac} -d ${POSTGRES_DB:-sacmcp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sacmcp-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-sac}:${POSTGRES_PASSWORD:-sac_dev_password}@postgres:5432/${POSTGRES_DB:-sacmcp}
+      RATE_LIMIT_REQUESTS_PER_MINUTE: ${RATE_LIMIT_REQUESTS_PER_MINUTE:-60}
+    ports:
+      - "${SERVER_PORT:-8000}:8000"
+    # CIS-style runtime hardening: the container writes nothing to its filesystem
+    # (audit data lives in Postgres), keeps no capabilities, and cannot escalate.
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+          pids: 100
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local

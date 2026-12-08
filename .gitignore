@@ -1,18 +1,31 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 
-# Other files and folders
-.settings/
+# Virtual environments
+.venv/
+venv/
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Environment and secrets
+.env
+.env.*
+!.env.sample
+
+# OS
+.DS_Store
+
+# Local data caches (raw corpus under data/raw/ is versioned)
+data/*.db
+data/*.sqlite3
+
+# Generated evaluation reports
+evals/last_run.json

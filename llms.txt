@@ -1,0 +1,163 @@
+# SAC Agent (SacMCP)
+
+> SAC Agent is a secure-by-design MCP server for agentic commerce. It teaches agents what the agentic commerce protocols are, ranks the right one for a use case in five seconds, returns hardening guidance for the chosen protocol, and can gate paid tool calls with x402 USDC payments.
+
+Built for agent operators and platform teams. Python 3.14, FastMCP, MIT licensed.
+Runs offline; Tavily, Gemini, and Opik are optional, key-gated integrations.
+
+## Who this is for
+
+- Agents and engineers choosing a commerce protocol (ACP, UCP, AP2, TACP) or a
+  payment rail (x402, MPP).
+- Operators monetizing MCP endpoints per call in USDC through x402.
+- Teams that need auditable, fail-closed governance (rate limits, audit trail)
+  in front of agent tool calls.
+
+## The protocols: who, what, where, how
+
+- ACP — Agentic Commerce Protocol. Who: OpenAI, Stripe, Meta (TSC governance).
+  What: cart, checkout, delegated payment, discounts, fulfillment. Where:
+  https://github.com/agentic-commerce-protocol/agentic-commerce-protocol.
+  How: delegate_payment flow, partner-specific discovery, optional request signing.
+- UCP — Universal Commerce Protocol. Who: vendor-neutral Tech Council. What:
+  catalog, cart, checkout, orders, refunds, disputes. Where:
+  https://github.com/Universal-Commerce-Protocol/ucp. How: external payment
+  rails, RFC 9421 signed requests, discovery via the /.well-known/ucp profile.
+- AP2 — Agent Payments Protocol. Who: Google. What: signed payment mandates over
+  A2A transport. Where: https://github.com/google-agentic-commerce/AP2. How:
+  verifiable credentials authorize mandates, JWS-signed requests, discovery via
+  the A2A agent card.
+- TACP — Trusted Agentic Commerce Protocol. Who: Forter. What: agent-trust
+  overlay orthogonal to checkout. Where:
+  https://github.com/forter/trusted-agentic-commerce-protocol. How: trust
+  signals signed with JWS and encrypted with JWE, JWKS key publication; not a
+  payment flow.
+- x402 — HTTP 402 Payment Required. Who: Coinbase and Cloudflare. What:
+  per-request API and inference payments, micropayments. Where:
+  https://github.com/coinbase/x402. How: the 402 response carries machine-readable
+  payment requirements, a facilitator verifies the signed payload, USDC settles
+  on Base and Solana.
+- MPP — Machine Payments Protocol. Who: Tempo and Stripe. What: a
+  payment-method-agnostic rail with session-based channels and pre-authorized
+  limits. Where: https://mpp.dev. How: cards, stablecoin, or fiat through standard
+  PSP plumbing; any commerce protocol can plug into it.
+- MCP — Model Context Protocol. Who: Anthropic-introduced, industry-wide. What:
+  the tool and data integration layer agents call; this server speaks it. Where:
+  https://github.com/modelcontextprotocol/modelcontextprotocol. How: not a payment
+  protocol; OAuth 2.1 for remote servers; carries its own hardening guidance here.
+- A2A — Agent-to-Agent Protocol. Who: Google, donated to the Linux Foundation.
+  What: agent interoperability, task delegation, messaging. Where:
+  https://a2a-protocol.org. How: agents discover each other through
+  /.well-known/agent-card.json; AP2 rides it as transport.
+
+## How agents use this server
+
+### 1. Connect over MCP
+
+- stdio: `uv run python -m src.server`
+- streamable HTTP: `/mcp` on the deployed host
+  (`uv run python -m src.server --transport streamable-http --host 0.0.0.0 --port 8000`)
+
+### 2. Discover
+
+`tools/list` returns the four tools with JSON schemas, `prompts/list` returns
+the selection workflow, and `resources/list` returns the catalog and hardening
+guide. The examples below are the exact argument shapes.
+
+### 3. Call the tools
+
+`research_protocols` — find candidate protocols for a need:
+
+```json
+{"query": "checkout with delegated payments"}
+```
+
+Returns `{"match_count": N, "matches": [{"protocol": {"id": "acp", ...}, "score": 6, "reasons": [...]}], ...}`.
+Add `{"include_web": true}` for live web results (needs `TAVILY_API_KEY`); each
+web result lists the known protocols it mentions. Zero matches returns a `note`
+with suggested next steps.
+
+`select_protocol` — the five-second decision aid:
+
+```json
+{"use_case": "agent checkout with delegated payments", "requirements": "signed requests, Stripe ecosystem"}
+```
+
+Returns `{"recommendation": {"protocol": {...}, "score": N, "reasons": [...]}, "runners_up": [...], "workflow": "..."}`.
+A top score of 0 adds `"confidence": "none"` and a note: nothing matched, so the
+ranking is catalog order rather than evidence.
+
+`get_security_recommendations` — hardening for one protocol:
+
+```json
+{"protocol_id": "acp"}
+```
+
+Returns `{"protocol": {...}, "priority_controls": [...], "controls": [...], "protocol_notes": [...]}`.
+Valid ids: mcp, acp, ucp, ap2, tacp, x402, mpp, a2a.
+
+`transcribe_youtube` — transcripts as research input:
+
+```json
+{"url": "https://youtu.be/...", "timestamp": 30, "max_chars": 12000}
+```
+
+Returns `{"video_id": "...", "transcript": "...", "truncated": false}`.
+
+Recommended order: `research_protocols` to shortlist, `select_protocol` to rank,
+then `get_security_recommendations` for the confirmed protocol id. Use
+`transcribe_youtube` to pull talk transcripts into the research step.
+
+### 4. Handle errors and payments
+
+All tool errors share one shape:
+
+```json
+{"error": {"code": "...", "message": "...", "details": {...}}}
+```
+
+- Unknown protocol ids return code `unknown_protocol` with the valid id list in
+  `details`; do not guess ids.
+- Rate limits fail closed with a "rate limit exceeded" tool error; retry after
+  the window.
+- When x402 monetization is enabled, unpaid calls to paid tools answer with
+  code `payment_required` and the requirements in `details`:
+
+```json
+{"error": {"code": "payment_required", "message": "This tool is paid per call via the x402 protocol.", "details": {"payment_requirements": {"scheme": "exact", "network": "base", "maxAmountRequired": "10000", "payTo": "0x...", "asset": "USDC"}}}}
+```
+
+  Pay the advertised amount and retry with the `X-PAYMENT` header
+  (streamable-http deployments only). No human is needed in this loop.
+- Outbound calls carry timeouts; transcripts and web content are capped;
+  high-cost tools are rate-limited.
+
+### 5. Or start from the workflow prompt
+
+`protocol_selection_workflow(use_case, mode)` returns full step-by-step
+instructions: `interactive` (default) stops twice for human confirmation,
+`autonomous` runs end to end and pays within a pre-approved budget.
+
+## Resources
+
+- protocol://catalog: the full protocol catalog as JSON.
+- guide://mcp-hardening: the baseline hardening guide and pre-launch checklist.
+
+## Security posture
+
+- Per-agent rate limits fail closed; every tool call writes an audit row
+  (argument digests only, never raw values).
+- x402 gating: unpaid calls to paid tools get machine-readable payment
+  requirements; settlements are facilitator-verified and audited.
+- The HTTP transport has no built-in authentication: put public deployments
+  behind an authenticating gateway.
+- Untrusted web content is normalized, capped, and flagged before it reaches
+  the agent.
+
+## Links
+
+- [README](https://github.com/pqcsig1/SacMCP): full documentation.
+- [Protocol catalog](https://github.com/pqcsig1/SacMCP/blob/main/data/protocols.json): machine-readable catalog.
+- [Security guidance](https://github.com/pqcsig1/SacMCP/blob/main/data/security_guidance.json): controls and per-protocol notes.
+- [Agent card](https://github.com/pqcsig1/SacMCP/blob/main/.well-known/agent-card.json): A2A discovery card.
+- [Deployment](https://github.com/pqcsig1/SacMCP/tree/main/deploy/flux): Docker and Flux guides.
