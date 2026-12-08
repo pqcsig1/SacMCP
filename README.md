@@ -25,7 +25,7 @@ dependable utility.
 | **Protocol intelligence on demand** | Agents research, select, and fetch hardening guidance at runtime, instead of a human reading spec repos for a week. |
 | **Hardened integrations by default** | Eight baseline secure-by-design controls plus per-protocol priority guidance: scoped delegation tokens, signature verification, amount caps, confirmation gates. |
 | **A payment rail for your endpoints** | x402 gating per tool call: unpaid calls get machine-readable payment requirements, and settlements land in your audit log and your wallet. |
-| **Runs where your agents run** | One Docker image for any cloud, Flux included. On-chain settlement doubles as a reconciliation trail. |
+| **Runs where your agents run** | One Docker image for any cloud, decentralized Flux included. On-chain settlement doubles as a reconciliation trail. |
 | **Zero-key quickstart** | Runs offline with no credentials; each key unlocks one capability (Tavily web discovery, Gemini transcription, Opik tracing). |
 | **Open, auditable foundation** | The catalog is plain JSON, every security control is readable code, and there is no hidden logic between your agent and its payments. |
 
@@ -222,13 +222,13 @@ pre-authorized machine payments.
   no local side effects otherwise.
 
 **7. Evaluation layer with an LLM judge**
-- **Description:** Dataset collections of 20-30 samples with a custom build and evaluator to measure performance.
+- **Description:** Dataset collection of 20-30 samples with a custom-built evaluator to measure performance.
 - **Implementation:** `evals/dataset.json` holds 28 use cases with expected
   winners; `evals/run_evals.py` scores top-1 accuracy (currently 100%) and
   optionally asks a Gemini judge to rate recommendation quality on a 1-5 scale.
 
 **8. Database backend**
-- **Description:** Integrates a database to persist data, interactions, or agent
+- **Description:** Database to persist data, interactions, and agent
   state.
 - **Implementation:** Async SQLAlchemy with one engine per event loop
   (`src/db/`), Alembic migrations, SQLite by default, Postgres in
@@ -251,8 +251,7 @@ pre-authorized machine payments.
   with `--auto` for demos and CI.
 
 **11. Docker and decentralized deployment**
-- **Description:** Server containerization and deployment to a decentralized
-  cloud.
+- **Description:** Containerized server and decentralized cloud deployment.
 - **Implementation:** Multi-stage Dockerfile (non-root, digest-pinned bases),
   a hardened compose stack (read-only filesystem, dropped capabilities,
   resource limits), and a Flux deployment variant in `deploy/flux/`.
@@ -484,9 +483,8 @@ running against a mismatched schema. Check `DATABASE_URL` connectivity and run
 ## Contributing
 
 Issues and pull requests are welcome. Install the pre-commit hooks with
-`uv run pre-commit install`, and runInstall the pre-commit hooks with
 `uv run pre-commit install`, and run `make check` and `make test` before
-submitting.. NeverNever include real keys in a PR.
+submitting. Never include real keys in a PR.
 
 ## License
 
