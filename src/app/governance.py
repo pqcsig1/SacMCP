@@ -80,8 +80,11 @@ class ToolCallGovernanceMiddleware(Middleware):
             self.limiter.check(agent_id)
         except RateLimitExceededError as exc:
             logger.warning("rate limit hit for agent %s on tool %s", agent_id, tool_name)
+            # None sentinel: a freshly booted host has a small monotonic clock, so a 0.0
+            # default would wrongly skip the first breach audit.
+            last_audit = self._last_breach_audit.get(agent_id)
             now = time.monotonic()
-            if now - self._last_breach_audit.get(agent_id, 0.0) >= self.limiter.window_seconds:
+            if last_audit is None or now - last_audit >= self.limiter.window_seconds:
                 self._last_breach_audit[agent_id] = now
                 await record_tool_call(
                     agent_id=agent_id, tool_name=tool_name, outcome="rate_limited", digest=digest, error=str(exc)

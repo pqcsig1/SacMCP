@@ -52,3 +52,26 @@ def test_audit_trail_records_success_and_rate_limit(audit_db, monkeypatch):
     outcomes = [row[0] for row in con.execute("SELECT outcome FROM tool_calls ORDER BY id")]
     con.close()
     assert outcomes == ["success", "rate_limited"]
+
+
+def test_first_breach_is_audited_on_a_fresh_host(audit_db, monkeypatch):
+    # Regression: a 0.0 sentinel skipped the first breach audit whenever the
+    # monotonic clock was younger than the window (freshly booted CI runners,
+    # new containers).
+    import src.app.governance as governance
+
+    monkeypatch.setattr(governance.time, "monotonic", lambda: 5.0)
+    monkeypatch.setattr(settings, "rate_limit_requests_per_minute", 1)
+
+    async def scenario() -> None:
+        async with Client(create_mcp_server()) as client:
+            await client.call_tool("research_protocols", {"query": "x402"})
+            with pytest.raises(ToolError):
+                await client.call_tool("research_protocols", {"query": "x402"})
+
+    asyncio.run(scenario())
+
+    con = sqlite3.connect(audit_db)
+    outcomes = [row[0] for row in con.execute("SELECT outcome FROM tool_calls ORDER BY id")]
+    con.close()
+    assert outcomes == ["success", "rate_limited"]
