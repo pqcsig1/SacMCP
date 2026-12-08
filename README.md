@@ -25,7 +25,7 @@ dependable utility.
 | **Protocol intelligence on demand** | Agents research, select, and fetch hardening guidance at runtime, instead of a human reading spec repos for a week. |
 | **Hardened integrations by default** | Eight baseline secure-by-design controls plus per-protocol priority guidance: scoped delegation tokens, signature verification, amount caps, confirmation gates. |
 | **A payment rail for your endpoints** | x402 gating per tool call: unpaid calls get machine-readable payment requirements, and settlements land in your audit log and your wallet. |
-| **Runs where your agents run** | One Docker image for any cloud, Flux included. On-chain settlement doubles as a reconciliation trail. |
+| **Runs where your agents run** | One Docker image for any cloud, decentralized Flux included. On-chain settlement doubles as a reconciliation trail. |
 | **Zero-key quickstart** | Runs offline with no credentials; each key unlocks one capability (Tavily web discovery, Gemini transcription, Opik tracing). |
 | **Open, auditable foundation** | The catalog is plain JSON, every security control is readable code, and there is no hidden logic between your agent and its payments. |
 
