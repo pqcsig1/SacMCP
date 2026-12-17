@@ -1588,7 +1588,7 @@ wheels = [
 
 [[package]]
 name = "opik"
-version = "2.4.10"
+version = "2.4.18"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3-stubs", extra = ["bedrock-runtime"] },
@@ -1612,9 +1612,9 @@ dependencies = [
     { name = "uuid6" },
     { name = "watchfiles" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/a7/ac97cf9c182b6395af99c1fde986735c078d2873a3bbe30fb57652ccafd5/opik-2.4.10.tar.gz", hash = "sha256:c259d973c628e3a2197635989eb30d1f7deab3be8846b2fb7ba0abf3c6bce348", size = 1495522, upload-time = "2026-12-08T15:32:20.256Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/3f/8931f7f945c40e19183991502832bd6b0207ef4a15f1e65fda0ad769c879/opik-2.4.18.tar.gz", hash = "sha256:5c00473c85dd5e4e8a7b7aee2e1efb5017444b3e3617d35c0e7555cca87f5bb5", size = 1503548, upload-time = "2026-12-11T14:57:09.875Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/46/7d/bdab22194456247625c7af2f33c7d30d84db41761b88724b2ac9a1f0b32e/opik-2.4.10-py3-none-any.whl", hash = "sha256:0ecdf362f0c6900f6a92c913c361614c91adbc01b2d08a7374b644f79be6db68", size = 2295416, upload-time = "2026-12-08T15:32:18.615Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/e1/2e015700376a8714cfb8746de881393722e8765048fe68b0bd9f90b708c0/opik-2.4.18-py3-none-any.whl", hash = "sha256:ab671ed403f69a911481e994b0e3709ba666bdf568fc07b0724fe0d31c97dece", size = 2307591, upload-time = "2026-12-11T14:57:07.77Z" },
 ]
 
 [[package]]
