@@ -4,7 +4,7 @@
 # ============================================
 # Stage 1: dependency builder
 # ============================================
-FROM python:3.15.3-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS builder
+FROM python:3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS builder
 
 # uv 0.13.12
 COPY --from=ghcr.io/astral-sh/uv@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /usr/local/bin/uv
@@ -21,7 +21,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 # ============================================
 # Stage 2: runtime
 # ============================================
-FROM python:3.15.3-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS runtime
+FROM python:3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 
 # Non-root user: the server never needs elevated privileges.
 RUN useradd --create-home --shell /usr/sbin/nologin sac
